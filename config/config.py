@@ -30,7 +30,9 @@ def parse_args():
 
     if args.config_file:
         with open(args.config_file, 'r') as f:
-            parser.set_defaults(**yaml.load(f))
+            config = yaml.safe_load(f)
+            if config:
+                parser.set_defaults(**config)
     
     args = parser.parse_args(unprocessed_args)
     visualize_config(args)
